@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Voltio · Smartphone-Shop (Testseite)</title>
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--fg:#10121a;--mute:#6b7186;--line:#e6e8f0;--a:#5b5bf0;--a2:#8b5cf6;--ok:#16a34a;--bad:#dc2626;--r:20px;--sh:0 10px 30px -12px rgba(20,24,60,.18)}
+:root{--bg:#e6e8f0;--card:#fff;--fg:#10121a;--mute:#6b7186;--line:#c5cade;--a:#5b5bf0;--a2:#8b5cf6;--ok:#16a34a;--bad:#dc2626;--r:20px;--sh:0 14px 34px -12px rgba(20,24,60,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -14,15 +14,16 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .demo{background:#10121a;color:#cfd3e6;text-align:center;font-size:13px;padding:8px}
 .demo b{color:#fff}
-header{position:sticky;top:0;z-index:30;background:rgba(246,247,251,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1.5px solid var(--line);box-shadow:0 4px 16px -10px rgba(20,24,60,.3)}
 .bar{display:flex;align-items:center;gap:24px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
 .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--a),var(--a2));display:grid;place-items:center;color:#fff}
 .links{display:flex;gap:6px;margin-left:12px}
 .links button{padding:8px 14px;border-radius:999px;color:var(--mute);font-weight:500;transition:.2s}
-.links button:hover,.links button.on{background:#fff;color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.links button:hover{background:var(--bg);color:var(--fg)}
+.links button.on{background:var(--fg);color:#fff}
 .sp{flex:1}
-.ib{position:relative;width:44px;height:44px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;transition:.2s}
+.ib{position:relative;width:44px;height:44px;border-radius:14px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;transition:.2s}
 .ib:hover{transform:translateY(-2px);box-shadow:var(--sh)}
 .cnt{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--a);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
 .cnt:empty,.cnt[data-n="0"]{display:none}
@@ -32,21 +33,24 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .hero h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.04em;line-height:1.05}
 .hero h1 span{background:linear-gradient(110deg,var(--a),var(--a2),#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--mute);max-width:560px;margin:16px auto 28px;font-size:18px}
-.tools{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
-.search{position:relative;flex:1;max-width:420px;min-width:220px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;max-width:760px;margin:0 auto;padding:12px;background:#fff;border:1.5px solid var(--line);border-radius:22px;box-shadow:0 16px 40px -18px rgba(20,24,60,.45)}
+.search{position:relative;flex:1;min-width:240px}
 .search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mute)}
-.search input{width:100%;padding:14px 16px 14px 46px;border-radius:16px;border:1px solid var(--line);background:#fff;outline:0;transition:.2s}
+.search input{width:100%;padding:15px 16px 15px 48px;border-radius:14px;border:2px solid #aab1c8;background:#f1f3f9;outline:0;transition:.2s;font-weight:500}
+.search input::placeholder{color:#6b7186}
+.search input:focus{background:#fff;border-color:var(--a)}
 .search input:focus,.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(91,91,240,.15)}
-select.sort{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#fff}
+select.sort{padding:15px 16px;border-radius:14px;border:2px solid #aab1c8;background:#f1f3f9;font-weight:500}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0 34px}
-.chip{padding:8px 18px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:500;color:var(--mute);transition:.2s}
+.chip{padding:9px 20px;border-radius:999px;background:#fff;border:1.5px solid #aab1c8;font-weight:600;color:var(--fg);transition:.2s}
+.chip:hover{border-color:var(--fg)}
 .chip.on{background:var(--fg);color:#fff;border-color:var(--fg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;padding-bottom:80px}
-.card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;transition:.25s;position:relative;animation:in .5s both}
+.card{background:var(--card);border-radius:var(--r);border:1.5px solid var(--line);box-shadow:0 6px 18px -12px rgba(20,24,60,.35);padding:18px;display:flex;flex-direction:column;transition:.25s;position:relative;animation:in .5s both}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 .card:hover{transform:translateY(-5px);box-shadow:var(--sh)}
 .badge{position:absolute;top:16px;left:16px;z-index:2;font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--fg);color:#fff}
-.heart{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);transition:.2s}
+.heart{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--mute);transition:.2s}
 .heart.on{color:#ec4899}.heart.on svg{fill:#ec4899}
 .heart svg{width:17px;height:17px}
 .pic{height:230px;border-radius:14px;display:grid;place-items:center;cursor:pointer;overflow:hidden}
@@ -61,7 +65,7 @@ select.sort{padding:14px 16px;border-radius:16px;border:1px solid var(--line);ba
 .price small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
 .btn{padding:12px 20px;border-radius:14px;background:linear-gradient(120deg,var(--a),var(--a2));color:#fff;font-weight:600;transition:.2s;box-shadow:0 8px 20px -8px var(--a)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px var(--a)}
-.btn.g{background:#fff;color:var(--fg);border:1px solid var(--line);box-shadow:none}
+.btn.g{background:#fff;color:var(--fg);border:1.5px solid #aab1c8;box-shadow:none}
 .btn.w{width:100%;padding:15px}
 .btn[disabled]{opacity:.5;pointer-events:none}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:60px 0}
@@ -69,18 +73,22 @@ select.sort{padding:14px 16px;border-radius:16px;border:1px solid var(--line);ba
 .lb .btn{padding:7px 14px;font-size:13px;border-radius:10px}
 .pic img{height:88%;width:auto;max-width:90%;object-fit:contain;mix-blend-mode:multiply;transition:transform .35s}
 .card:hover .pic img{transform:scale(1.06)}
-.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding-bottom:70px}
-.perk{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}.perk b{display:block}.perk span{color:var(--mute);font-size:14px}
+.trust{background:var(--fg);color:#fff;padding:56px 0;margin-top:10px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+.tr{display:flex;gap:16px;align-items:center}
+.tri{flex:none;width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--a),var(--a2));display:grid;place-items:center;box-shadow:0 10px 24px -8px var(--a)}
+.tri svg{width:26px;height:26px;stroke:#fff}
+.tr b{display:block;font-size:17px}.tr span{color:#aeb4cc;font-size:14px}
 .page{padding:56px 0 90px;max-width:720px;margin:0 auto}
 .page h1{font-size:40px;letter-spacing:-.03em;margin-bottom:10px}
 .page>p{color:var(--mute);margin-bottom:26px}
-.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.box{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:26px}
 .f{display:grid;gap:14px}
 .f label{font-size:14px;font-weight:600;display:grid;gap:6px}
-.f input,.f select,.f textarea{padding:13px 15px;border-radius:13px;border:1px solid var(--line);background:#fff;outline:0;transition:.2s;font-weight:400}
+.f input,.f select,.f textarea{padding:13px 15px;border-radius:13px;border:2px solid #b4bad0;background:#fafbfe;outline:0;transition:.2s;font-weight:400}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .err{color:var(--bad);font-size:13px;font-weight:500;min-height:0}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:14px;text-align:center}
+footer{background:#fff;border-top:1.5px solid var(--line);padding:30px 0;color:var(--mute);font-size:13px;text-align:center}
 /* Drawer + Modal */
 .ov{position:fixed;inset:0;background:rgba(16,18,26,.5);backdrop-filter:blur(3px);z-index:50;opacity:0;pointer-events:none;transition:.3s}
 .ov.on{opacity:1;pointer-events:auto}
@@ -106,19 +114,23 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-si
 .ship i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--a2));transition:width .4s}
 .modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;pointer-events:none;opacity:0;transition:.25s}
 .modal.on{opacity:1;pointer-events:auto}
-.mc{background:#fff;border-radius:24px;width:min(860px,100%);max-height:92vh;overflow:auto;position:relative;transform:translateY(20px) scale(.98);transition:.3s}
+.mc{background:#fff;border:1.5px solid var(--line);border-radius:24px;width:min(860px,100%);max-height:92vh;overflow:auto;position:relative;transform:translateY(20px) scale(.98);transition:.3s}
 .modal.on .mc{transform:none}
 .x{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
 .pd{display:grid;grid-template-columns:1fr 1fr}
 .pd .pic{height:100%;min-height:340px;border-radius:24px 0 0 24px;cursor:default}
 .pdi{padding:34px 30px}
 .pdi h2{font-size:30px;letter-spacing:-.03em;margin:4px 0 8px}
-.opt{margin:18px 0 6px;font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.opt{margin:20px 0 8px;font-size:13px;font-weight:700;color:var(--fg);text-transform:uppercase;letter-spacing:.06em}
 .sw{display:flex;gap:10px;flex-wrap:wrap}
-.sw button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);transition:.2s}
-.sw button.on{box-shadow:0 0 0 2px var(--a)}
-.st button{padding:9px 16px;border-radius:12px;border:1px solid var(--line);font-weight:600}
-.st button.on{border-color:var(--a);background:rgba(91,91,240,.08);color:var(--a)}
+.sw button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #aab1c8;transition:.2s}
+.sw button.on{box-shadow:0 0 0 3px var(--fg)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+.ot{display:flex;flex-direction:column;gap:2px;text-align:left;padding:13px 14px;border-radius:14px;border:2px solid #b4bad0;background:#fff;transition:.2s}
+.ot b{font-size:16px}.ot small{color:var(--mute);font-size:13px}
+.ot:hover{border-color:var(--fg)}
+.ot.on{border-color:var(--fg);background:var(--fg);color:#fff}.ot.on small{color:#cfd3e6}
+.buy{margin-top:26px;padding:18px;border-radius:18px;background:var(--bg);border:1.5px solid var(--line)}
 .co{padding:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px}
 .co h2{font-size:26px;margin-bottom:16px}
 .sum{background:var(--bg);border-radius:18px;padding:20px;align-self:start}
@@ -183,7 +195,7 @@ de:{demo:'<b>Testseite</b> · Fiktiver Shop, keine echten Bestellungen oder Zahl
  h1:'Das nächste Smartphone,<br><span>neu gedacht.</span>',hero:'Aktuelle Modelle, faire Preise, schneller Versand. Alles in diesem Testshop ist ein Mock, aber der Warenkorb funktioniert wirklich.',
  search:'Modell oder Marke suchen …',s_pop:'Beliebtheit',s_rate:'Beste Bewertung',s_asc:'Preis aufsteigend',s_desc:'Preis absteigend',
  c_all:'Alle',c_flagship:'Flaggschiff',c_mid:'Mittelklasse',c_entry:'Einsteiger',c_foldable:'Faltbar',
- p1:'🚚 Gratis Versand',p1s:n=>`ab ${n} Bestellwert`,p2:'↩︎ 30 Tage Rückgabe',p2s:'kostenlos und unkompliziert',p3:'🛡 2 Jahre Garantie',p3s:'auf alle Geräte',p4:'💬 Support',p4s:'Mo–Fr 9–18 Uhr',
+ p1:'Gratis Versand',p1s:n=>`ab ${n} Bestellwert`,p2:'30 Tage Rückgabe',p2s:'kostenlos und unkompliziert',p3:'2 Jahre Garantie',p3s:'auf alle Geräte',p4:'Support',p4s:'Mo–Fr 9–18 Uhr',
  from:'ab',add:'Hinzufügen',reviews:'Bewertungen',noFav:'Deine Merkliste ist leer.',noHit:'Keine Treffer für diese Suche.',favAdd:'Zur Merkliste hinzugefügt',favDel:'Von Merkliste entfernt',
  aboutH:'Über Voltio',aboutSub:'Ein Testprojekt: ein moderner Webshop-Prototyp mit funktionierendem Warenkorb.',
  about1:'Voltio ist ein fiktiver Smartphone-Shop. Preise und Bewertungen sind Mock-Daten. Funktional sind Suche, Filter, Sortierung, Merkliste, Varianten (Farbe, Speicher), Warenkorb mit Mengen, Gutscheincode, Versandkostenlogik, ein Checkout mit Bestellbestätigung und die automatische Spracherkennung (Deutsch/Englisch). Alles läuft im Browser, gespeichert wird lokal (localStorage).',
@@ -193,7 +205,7 @@ de:{demo:'<b>Testseite</b> · Fiktiver Shop, keine echten Bestellungen oder Zahl
  inCart:n=>`${n} im Warenkorb`,cartH:n=>`Warenkorb (${n})`,close:'Schließen',less:'Weniger',more:'Mehr',remove:'Entfernen',emptyCart:'Dein Warenkorb ist leer.',
  shipLeft:n=>`Noch <b style="color:var(--fg)">${n}</b> bis zum Gratis-Versand`,shipFree:'🎉 Gratis-Versand freigeschaltet',coupon:'Gutscheincode',redeem:'Einlösen',sub:'Zwischensumme',disc:t=>`Rabatt (${t})`,ship:'Versand',free:'Gratis',total:'Gesamt',toCheckout:'Zur Kasse',
  promoTxt:'10 % Rabatt',promoOk:'Gutschein angewendet',promoDel:'Gutschein entfernt',promoBad:'Ungültiger Code',
- color:'Farbe',storage:'Speicher',vat:'inkl. 19 % MwSt.',vatIn:'enthaltene MwSt.',detailTxt:'Inklusive 2 Jahren Garantie und 30 Tagen Rückgaberecht.',
+ color:'Farbe',storage:'Speicher',vat:'inkl. 19 % MwSt.',incl:'inklusive',vatIn:'enthaltene MwSt.',detailTxt:'Inklusive 2 Jahren Garantie und 30 Tagen Rückgaberecht.',
  coH:'Kasse',fn:'Vorname',ln:'Nachname',addr:'Straße & Hausnummer',zip:'PLZ',city:'Ort',pay:'Zahlungsart (Demo)',pay1:'Rechnung',pay2:'Vorkasse',pay3:'Kreditkarte (Demo, keine Eingabe nötig)',
  buy:'Jetzt kaufen (Demo)',testmode:'Testmodus: Gib keine echten Zahlungsdaten ein. Nichts wird gesendet.',summary:'Bestellübersicht',
  eFn:'Vorname fehlt.',eLn:'Nachname fehlt.',eAddr:'Adresse fehlt.',eZip:'PLZ muss 5 Ziffern haben.',eCity:'Ort fehlt.',
@@ -208,7 +220,7 @@ en:{demo:'<b>Test site</b> · Fictional shop, no real orders or payments. Try th
  h1:'Your next smartphone,<br><span>reimagined.</span>',hero:'Latest models, fair prices, fast delivery. Everything in this test shop is a mock, but the cart really works.',
  search:'Search model or brand …',s_pop:'Popularity',s_rate:'Best rated',s_asc:'Price: low to high',s_desc:'Price: high to low',
  c_all:'All',c_flagship:'Flagship',c_mid:'Mid-range',c_entry:'Entry-level',c_foldable:'Foldable',
- p1:'🚚 Free shipping',p1s:n=>`on orders over ${n}`,p2:'↩︎ 30-day returns',p2s:'free and hassle-free',p3:'🛡 2-year warranty',p3s:'on every device',p4:'💬 Support',p4s:'Mon–Fri 9am–6pm',
+ p1:'Free shipping',p1s:n=>`on orders over ${n}`,p2:'30-day returns',p2s:'free and hassle-free',p3:'2-year warranty',p3s:'on every device',p4:'Support',p4s:'Mon–Fri 9am–6pm',
  from:'from',add:'Add',reviews:'reviews',noFav:'Your wishlist is empty.',noHit:'No results for this search.',favAdd:'Added to wishlist',favDel:'Removed from wishlist',
  aboutH:'About Voltio',aboutSub:'A test project: a modern webshop prototype with a working cart.',
  about1:'Voltio is a fictional smartphone shop. Prices and ratings are mock data. Working features: search, filters, sorting, wishlist, variants (colour, storage), cart with quantities, coupon code, shipping-cost logic, a checkout with order confirmation, and automatic language detection (German/English). Everything runs in your browser and is stored locally (localStorage).',
@@ -218,7 +230,7 @@ en:{demo:'<b>Test site</b> · Fictional shop, no real orders or payments. Try th
  inCart:n=>`${n} added to cart`,cartH:n=>`Cart (${n})`,close:'Close',less:'Less',more:'More',remove:'Remove',emptyCart:'Your cart is empty.',
  shipLeft:n=>`<b style="color:var(--fg)">${n}</b> more for free shipping`,shipFree:'🎉 Free shipping unlocked',coupon:'Coupon code',redeem:'Apply',sub:'Subtotal',disc:t=>`Discount (${t})`,ship:'Shipping',free:'Free',total:'Total',toCheckout:'Checkout',
  promoTxt:'10% off',promoOk:'Coupon applied',promoDel:'Coupon removed',promoBad:'Invalid code',
- color:'Colour',storage:'Storage',vat:'incl. 19% VAT',vatIn:'VAT included',detailTxt:'Includes a 2-year warranty and a 30-day return policy.',
+ color:'Colour',storage:'Storage',vat:'incl. 19% VAT',incl:'included',vatIn:'VAT included',detailTxt:'Includes a 2-year warranty and a 30-day return policy.',
  coH:'Checkout',fn:'First name',ln:'Last name',addr:'Street & number',zip:'ZIP code',city:'City',pay:'Payment method (demo)',pay1:'Invoice',pay2:'Prepayment',pay3:'Credit card (demo, no input needed)',
  buy:'Buy now (demo)',testmode:'Test mode: do not enter real payment data. Nothing is sent.',summary:'Order summary',
  eFn:'First name is missing.',eLn:'Last name is missing.',eAddr:'Address is missing.',eZip:'ZIP code must have 5 digits.',eCity:'City is missing.',
@@ -299,13 +311,15 @@ function renderGrid(){
   const l=f.fav?list().filter(p=>favs.includes(p.id)):list();
   $('#grid').innerHTML=l.length?l.map(card).join(''):`<p class="empty">${f.fav?t('noFav'):t('noHit')}</p>`;
 }
+const ICON={truck:'<path d="M1 3h15v13H1zM16 8h4l3 3v5h-7zM5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>',back:'<path d="M3 7v6h6M3 13a9 9 0 1 0 3-7"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4"/>',chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'};
 const views={
  shop:()=>`<section class="hero wrap"><h1>${t('h1')}</h1><p>${t('hero')}</p>
   <div class="tools"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="${t('search')}" value="${esc(f.q)}"></div>
   <select class="sort" id="sort">${['pop','rate','asc','desc'].map(k=>`<option value="${k}">${t('s_'+k)}</option>`).join('')}</select></div>
   <div class="chips">${CATS.map(c=>`<button class="chip ${f.cat===c&&!f.fav?'on':''}" data-cat="${c}">${t('c_'+c)}</button>`).join('')}</div></section>
   <div class="wrap"><div class="grid" id="grid"></div>
-  <div class="perks"><div class="perk"><b>${t('p1')}</b><span>${t('p1s',EUR(FREE_SHIP))}</span></div><div class="perk"><b>${t('p2')}</b><span>${t('p2s')}</span></div><div class="perk"><b>${t('p3')}</b><span>${t('p3s')}</span></div><div class="perk"><b>${t('p4')}</b><span>${t('p4s')}</span></div></div></div>`,
+  </div>
+  <section class="trust"><div class="wrap tg">${[['truck','p1','p1s',EUR(FREE_SHIP)],['back','p2','p2s'],['shield','p3','p3s'],['chat','p4','p4s']].map(([ic,a,b,x])=>`<div class="tr"><span class="tri"><svg viewBox="0 0 24 24">${ICON[ic]}</svg></span><div><b>${t(a)}</b><span>${t(b,x)}</span></div></div>`).join('')}</div></section>`,
  about:()=>`<div class="wrap"><div class="page"><h1>${t('aboutH')}</h1><p>${t('aboutSub')}</p><div class="box"><p style="margin-bottom:12px">${t('about1')}</p><p>${t('about2')}</p></div></div></div>`,
  contact:()=>`<div class="wrap"><div class="page"><h1>${t('contH')}</h1><p>${t('contSub')}</p><form class="box f" id="cf" novalidate>
   <label>${t('lName')}<input name="n" required autocomplete="name"></label><label>${t('lMail')}<input name="e" type="email" required autocomplete="email"></label>
@@ -348,8 +362,8 @@ function drawDetail(){
   const p=P(sel.id),price=p.price+p.st.find(s=>s[0]===sel.gb)[1];
   openModal(`<div class="pd">${pic(p,sel.c,'pic')}<div class="pdi"><div class="brandl">${esc(p.brand)} · ${t('c_'+p.cat)}</div><h2>${esc(p.name)}</h2>${stars(p)}<p style="color:var(--mute)">${esc(pspecs(p))}. ${t('detailTxt')}</p>
    ${p.colors.length>1?`<div class="opt">${t('color')}: ${esc(cname(p.colors[sel.c]))}</div><div class="sw">${p.colors.map((c,i)=>`<button class="${i===sel.c?'on':''}" style="background:${c.h}" data-c="${i}" aria-label="${esc(cname(c))}"></button>`).join('')}</div>`:''}
-   <div class="opt">${t('storage')}</div><div class="sw st">${p.st.map(s=>`<button class="${s[0]===sel.gb?'on':''}" data-gb="${s[0]}">${s[0]} GB</button>`).join('')}</div>
-   <div class="foot" style="margin-top:28px"><span class="price">${EUR(price)}<small>${t('vat')}</small></span><button class="btn" data-addsel>${t('add')}</button></div></div></div>`);
+   <div class="opt">${t('storage')}</div><div class="opts">${p.st.map(s=>`<button class="ot ${s[0]===sel.gb?'on':''}" data-gb="${s[0]}"><b>${s[0]} GB</b><small>${s[1]?'+ '+EUR(s[1]):t('incl')}</small></button>`).join('')}</div>
+   <div class="foot buy"><span class="price">${EUR(price)}<small>${t('vat')}</small></span><button class="btn" data-addsel>${t('add')}</button></div></div></div>`);
 }
 
 /* ---------- Checkout (Mock) ---------- */
