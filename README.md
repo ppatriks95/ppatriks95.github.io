@@ -36,5 +36,6 @@ Dann `http://localhost:8000` öffnen.
 ## Links
 
 - 🌐 Website: <https://ppatriks95.github.io>
+- 🛒 Live-Demo Voltio Shop: <https://ppatriks95.github.io/voltio-shop/>
 - 💻 GitHub: <https://github.com/ppatriks95>
 - 📸 Instagram: <https://instagram.com/pppatriks>
