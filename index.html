@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -30,7 +30,7 @@ section{max-width:1120px;margin:0 auto;padding:120px 24px}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative}
 .avatar{position:absolute;right:24px;top:50%;margin-top:-160px;width:clamp(180px,26vw,320px);aspect-ratio:1;padding:5px;border-radius:50%;background:conic-gradient(from 0deg,var(--a),var(--b),var(--c),var(--a));animation:spin 8s linear infinite;box-shadow:0 0 90px -10px var(--a)}
 .avatar:before{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px dashed var(--line)}
-.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:6px solid var(--bg);animation:spin 8s linear infinite reverse}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block;border:6px solid var(--bg);animation:spin 8s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
 .tag{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:13px;width:max-content;background:rgba(255,255,255,.03)}
 .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 #34d399;animation:pulse 2s infinite}
@@ -116,7 +116,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:40px 24px 60px
 
 <header id="top">
   <section class="hero">
-    <div class="avatar rv"><img src="https://github.com/ppatriks95.png?size=400" alt="Patrik Gellert" width="320" height="320" fetchpriority="high"></div>
+    <div class="avatar rv"><img src="avatar.jpg" alt="Patrik Gellert" width="320" height="320" fetchpriority="high"></div>
     <span class="tag rv"><span class="dot"></span> <span data-i="tag">Offen für neue Projekte</span></span>
     <h1 class="rv"><span data-i="hi">Hi, ich bin</span><br><span class="grad">Patrik Gellert.</span></h1>
     <p class="role rv"><b id="typed"></b><span class="caret"></span></p>
