@@ -80,6 +80,7 @@ h2{font-size:clamp(32px,5vw,56px);letter-spacing:-.03em;line-height:1.1;margin-b
 .repo p{color:var(--mute);font-size:15px;flex:1}
 .meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);align-items:center}
 .lang:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lc,#888);margin-right:6px}
+.acts{display:flex;gap:10px;margin-top:4px}.btn.sm{padding:9px 16px;font-size:14px;border-radius:12px}
 .new{font-size:11px;padding:2px 9px;border-radius:999px;background:linear-gradient(120deg,var(--a),var(--c));color:#fff;margin-left:8px;vertical-align:middle;letter-spacing:.05em}
 .arrow{position:absolute;top:24px;right:24px;opacity:.4;transition:.3s}
 .repo:hover .arrow{opacity:1;transform:translate(3px,-3px)}
@@ -220,7 +221,7 @@ fe:'Featured Project',f1:'Eine fertige Konfiguration für alle, die ihren Ender 
 f2:'Das Repo ist als Startpunkt gedacht: kopieren, Pins prüfen, drucken.',fb:'Repository öffnen →',
 ch:'Lass uns etwas<br><span class="grad">Gutes bauen.</span>',cl:'Du hast ein Projekt, eine Idee oder willst einfach Hallo sagen? Schreib mir über GitHub oder Instagram.',ci:'@pppatriks auf Instagram',ft:'Gebaut mit HTML, CSS und etwas JavaScript.',
 roles:['Software Developer · C# / .NET','Backend & Microservices','Selfhosting & Homelab','Lernt Cybersecurity, Python & ML'],
-live:n=>`${n} Repos · synchron mit GitHub`,off:'offline',none:'Noch keine öffentlichen Projekte – sobald ein Repo erscheint, steht es hier.',neu:'NEU',nodesc:'Keine Beschreibung.',upd:'aktualisiert',
+live:n=>`${n} Repos · synchron mit GitHub`,off:'offline',none:'Noch keine öffentlichen Projekte – sobald ein Repo erscheint, steht es hier.',neu:'NEU',demo:'Live-Demo',code:'Code',nodesc:'Keine Beschreibung.',upd:'aktualisiert',
 ago:['heute','gestern',n=>`vor ${n} Tagen`,n=>`vor ${n} Mon.`,n=>`vor ${n} J.`],fail:'Die GitHub-API ist gerade nicht erreichbar.',all:'Alle Repos direkt auf GitHub ansehen →',
 title:'Patrik Gellert · Software Developer'},
 en:{n1:'Home',n2:'About',n3:'Projects',n4:'Featured',n5:'Contact',tag:'Open to new projects',hi:"Hi, I'm",cta1:'View projects →',
@@ -234,7 +235,7 @@ fe:'Featured Project',f1:'A ready-made configuration for anyone moving an Ender 
 f2:'The repo is meant as a starting point: copy it, check the pins, print.',fb:'Open repository →',
 ch:"Let's build something<br><span class=\"grad\">great.</span>",cl:'Got a project, an idea, or just want to say hi? Reach me on GitHub or Instagram.',ci:'@pppatriks on Instagram',ft:'Built with HTML, CSS and a little JavaScript.',
 roles:['Software Developer · C# / .NET','Backend & Microservices','Self-hosting & Homelab','Learning cybersecurity, Python & ML'],
-live:n=>`${n} repos · synced with GitHub`,off:'offline',none:'No public projects yet – as soon as a repo appears, it will show up here.',neu:'NEW',nodesc:'No description.',upd:'updated',
+live:n=>`${n} repos · synced with GitHub`,off:'offline',none:'No public projects yet – as soon as a repo appears, it will show up here.',neu:'NEW',demo:'Live demo',code:'Code',nodesc:'No description.',upd:'updated',
 ago:['today','yesterday',n=>`${n} days ago`,n=>`${n} mo. ago`,n=>`${n} yr. ago`],fail:'The GitHub API is currently unreachable.',all:'View all repos on GitHub →',
 title:'Patrik Gellert · Software Developer'}};
 let L=localStorage.getItem('lang')||(navigator.language||'de').slice(0,2);if(!T[L])L='en';
@@ -299,6 +300,11 @@ addEventListener('resize',size);size();
 const LC={'C#':'#178600',Python:'#3572A5',JavaScript:'#f1e05a',TypeScript:'#3178c6',HTML:'#e34c26',CSS:'#563d7c',Vue:'#41b883',Shell:'#89e051',Go:'#00ADD8',Rust:'#dea584','C++':'#f34b7d',Java:'#b07219',PowerShell:'#012456'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ago=d=>{const s=(Date.now()-new Date(d))/864e5,t=T[L].ago;return s<1?t[0]:s<2?t[1]:s<30?t[2](Math.floor(s)):s<365?t[3](Math.floor(s/30)):t[4](Math.floor(s/365))};
+/* Live-Demo bevorzugt: Homepage-Feld, sonst GitHub-Pages-URL, sonst nur Code-Link */
+const liveUrl=r=>r.homepage||(r.has_pages?`https://${USER}.github.io/${r.name.toLowerCase()===`${USER}.github.io`?'':r.name+'/'}`:'');
+/* Projekte, die als Ordner in diesem Repo liegen (kein eigenes Repo) */
+const LOCAL=[{name:'Voltio Shop',url:'voltio-shop/',lang:'JavaScript',d:{de:'Moderner Smartphone-Webshop (Testprojekt): Warenkorb, Varianten, Gutschein, Checkout und automatische DE/EN-Spracherkennung.',en:'Modern smartphone webshop (test project): cart, variants, coupon, checkout and automatic DE/EN language detection.'}}];
+const localCards=()=>LOCAL.map(x=>`<article class="card repo rv"><h3>${esc(x.name)}<span class="new">${T[L].neu}</span></h3><p>${esc(x.d[L])}</p><div class="meta"><span class="lang" style="--lc:${LC[x.lang]}">${x.lang}</span></div><div class="acts"><a class="btn p sm" href="${x.url}" target="_blank" rel="noopener">${T[L].demo} ↗</a></div></article>`).join('');
 async function load(){
   const box=$('#repos'),info=$('#liveInfo');
   try{
@@ -312,21 +318,21 @@ async function load(){
     const list=data.filter(r=>!r.fork&&!r.archived&&!SKIP.includes(r.name.toLowerCase())).sort((a,b)=>new Date(b.pushed_at)-new Date(a.pushed_at));
     info.textContent=T[L].live(list.length);
     $('#sRepos').dataset.n=data.length;
-    if(!list.length){box.innerHTML=`<p class="err">${T[L].none}</p>`;return}
-    box.innerHTML=list.map(r=>`
-      <a class="card repo rv" href="${esc(r.html_url)}" target="_blank" rel="noopener">
-        <span class="arrow">↗</span>
+    if(!list.length){box.innerHTML=localCards()+`<p class="err">${T[L].none}</p>`;watch();return}
+    box.innerHTML=localCards()+list.map(r=>`
+      <article class="card repo rv">
         <h3>${esc(r.name.replace(/[_-]/g,' '))}${Date.now()-new Date(r.created_at)<12096e5?`<span class="new">${T[L].neu}</span>`:''}</h3>
         <p>${esc(r.description||T[L].nodesc)}</p>
         <div class="meta">
           ${r.language?`<span class="lang" style="--lc:${LC[r.language]||'#8b90a5'}">${esc(r.language)}</span>`:''}
-          <span>★ ${r.stargazers_count}</span><span>⑂ ${r.forks_count}</span><span>${T[L].upd} ${ago(r.pushed_at)}</span>
+          <span>★ ${r.stargazers_count}</span><span>${T[L].upd} ${ago(r.pushed_at)}</span>
         </div>
-      </a>`).join('');
+        <div class="acts">${liveUrl(r)?`<a class="btn p sm" href="${esc(liveUrl(r))}" target="_blank" rel="noopener">${T[L].demo} ↗</a>`:''}<a class="btn sm" href="${esc(r.html_url)}" target="_blank" rel="noopener">${T[L].code}</a></div>
+      </article>`).join('');
     watch();
   }catch(e){
     info.textContent=T[L].off;
-    box.innerHTML=`<p class="err">${T[L].fail} <a href="https://github.com/${USER}?tab=repositories" style="color:var(--b)">${T[L].all}</a></p>`;
+    box.innerHTML=localCards()+`<p class="err">${T[L].fail} <a href="https://github.com/${USER}?tab=repositories" style="color:var(--b)">${T[L].all}</a></p>`;
   }
 }
 load();
